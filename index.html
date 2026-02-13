@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My World - Surprise</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: #ffc2d1; overflow: hidden; }
+
+        /* Floating Hearts Animation */
+        .hearts-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* Main Page */
+        #main-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 { font-size: 0.7 rem; color: #661e42; text-shadow: 2px 2px 5px white; margin-bottom: 30px; }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.1); background: #ff0054; }
+
+        /* Overlay Sections */
+        .page-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgb(255, 168, 168);
+            z-index: 10;
+            display: none; /* Hidden initially */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .back-btn {
+            position: absolute; top: 20px; left: 20px;
+            background: #333; color: white;
+            padding: 8px 15px; border-radius: 20px; cursor: pointer;
+        }
+
+        /* Content Styles */
+        .content-box { max-width: 800px; color: #4a4a4a; }
+        .content-box h2 { color: #fd5454; margin-bottom: 17px; }
+        .content-box p { 
+        font-size: 0.7 rem; 
+    line-height: 1.6;  
+}.content-box p {
+    color: #0e0a0b; 
+    font-size: 15px; /* Font size perusaaga */
+    font-weight: bold; /* Text nalla thadithu theriya */
+}
+
+        /* See Here / Photo Frame Styles */
+        #see-here { background: #ffe5ec; overflow-y: auto; }
+        .kisses-bg { font-size: 30px; opacity: 0.5; }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .frame {
+            width: 150px; height: 150px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: #ccc;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas class="hearts-bg" id="heartCanvas"></canvas>
+
+    <div id="main-page">
+        <h1>To the man who holds my heart, Happy Valentine’s Day! Having you in my life is a blessing I cherish every single day. Thank you for being my rock, my best friend, and my home. I hope today is as wonderful as you are. I love you more than words!</h1>
+        <button class="btn" onclick="openPage('first-sight')">First Sight</button>
+        <button class="btn" onclick="openPage('first-outing')">First Outing</button>
+        <button class="btn" onclick="openPage('see-here')">See Here</button>
+    </div>
+
+    <div id="first-sight" class="page-overlay">
+        <div class="back-btn" onclick="closePage()">← Back</div>
+        <div class="content-box">
+            <h2>Our First Sight</h2>
+            <p>naa neraiya thadava en da intha college vanthom nu feel pannirukken aana ippo nalla vela intha college vanthom nu feel aaguthu athu ellathukku ni mattum than MAMA... ni ennaikumey enakku special than first time namma eppo meet pannunom nu unakku nyabagam irukku enakku nallavey nyabagam irukku antha naal ah epdi marakka mudiyum naa canteen la irunthu varum pothu ni hotbox thookitu ulla pogum pothu enmela idikka vantha antha second ey unkitta vilunthutten intha mathiri situation neraiya pasanga kuda nadanthurukku neraiya per mela iduchuruppen aana appolam pasangala thitta mattum than thonum paathu vara mataana nu ennamo ni idikka vanthappo mattum thittanum nu thonala canteen ku unna pakkavey varuven hostel la irukkum pothu naanum gopiyum canteen varrathu athellam marakavey mudiyathu la mama unnaiya romba pudikum da enakku .......</p>
+        </div>
+    </div>
+
+    <div id="first-outing" class="page-overlay">
+        <div class="back-btn" onclick="closePage()">← Back</div>
+        <div class="content-box">
+            <h2>Our First Outing</h2>
+            <p>First outing nyabagam irukka mama kaalaila 6 manikku bus eri 9 manikku karur vanthen varum pothey vaiyaburi nagar signal la ni enna paathutta appovey enakku sema shy first time veliya porom sema vekkathula irunthen vanthu enna kootitu valluvar la sapda ponom roast vaangi ni enakku ooti vitta serious ah sema feel la athu atgellam marakkavey mudiyathu sari nu sdlc ponom amount lam visarikka varum pothu lift laiye vechu kiss aducha naa vekkathula thalli vitutenn antha time heart beat sema fast ah irunthuchu mathiyam sapda suvai ponom tamil anna gopi anni irunthu nammoda first photo athuthan nyabagam irukku saptutu boomerang ponom ice cream sapda sapdum pothu un kai enga irunthuchu nu nyabagam irukka annaikum namma sanda than potom enna kondu vanthu palani vidanum nu sanda pottutey vanthu vilunthom aana ni enna palani la kondu vanthu vitutut pona namma veliya suththunathu lam kanakkey illa neraiya thadava veliya suththittom la mama aana ippaiyum antha naal kedaikatha nu oru yekkam aana onnu solluren mama ni illana ithana naal naa happy ah irunthuruppen nu solla mudiyathu ennaikumey ni enakku romba special ni illana naa illa ni enna than thittu nalum konnalum kadaisila unkitta than varuven athu unakkey theriyum naa enna than kkova pattalum un face ah paatha ellamey kaanama poidum LOVE YOU SO MUCH MAMA ...Ummmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmaaaaaaaaaaa                  </p>
+        </div>
+    </div>
+
+    <div id="see-here" class="page-overlay">
+        <div class="back-btn" onclick="closePage()">← Back</div>
+        <h2>Our Gallery 💋💋</h2>
+        <p>A few of my favorite memories with you...</p>
+        
+        <div class="photo-grid">
+    <div class="frame"><img src="https://img.sanishtech.com/u/7625a291be26855a6d56c1b7357a29ca.jpg" alt="Love 1"></div>
+    <div class="frame"><img src="https://img.sanishtech.com/u/2d3884d2ad4dc2004df5f11a37b6a83d.jpg" alt="Love 2"></div>
+    <div class="frame"><img src="https://img.sanishtech.com/u/e2afa367e6548ed7cf988d1302239552.jpg" alt="Love 3"></div>
+    <div class="frame"><img src="https://img.sanishtech.com/u/683871861e584001be210d93e32ed987.jpg" alt="Love 4"></div>
+</div>
+    </div>
+
+    <script>
+        // Navigation Logic
+        function openPage(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closePage() {
+            const pages = document.querySelectorAll('.page-overlay');
+            pages.forEach(p => p.style.display = 'none');
+        }
+
+        // Floating Red Hearts Background
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const hearts = [];
+        function createHeart() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height + 20,
+                size: Math.random() * 20 + 10,
+                speed: Math.random() * 2 + 1,
+                opacity: Math.random() * 0.5 + 0.5
+            };
+        }
+
+        function drawHearts() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'red';
+            
+            hearts.forEach((h, i) => {
+                h.y -= h.speed;
+                ctx.globalAlpha = h.opacity;
+                ctx.font = h.size + 'px serif';
+                ctx.fillText('❤️', h.x, h.y);
+                
+                if (h.y < -20) hearts[i] = createHeart();
+            });
+            requestAnimationFrame(drawHearts);
+        }
+
+        for (let i = 0; i < 30; i++) {
+            hearts.push(createHeart());
+            hearts[i].y = Math.random() * canvas.width; // Random start position
+        }
+        drawHearts();
+    </script>
+</body>
+</html>
